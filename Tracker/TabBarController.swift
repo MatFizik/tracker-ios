@@ -29,7 +29,11 @@ final class TabBarController: UITabBarController {
                 title: L10n.TabBar.trackers,
                 imageName: "circle_icon"
             ),
-            makeTab(controller: StatisticsViewController(), title: L10n.TabBar.statistics, imageName: "rabbit_icon")
+            makeTab(
+                controller: StatisticsViewController(viewModel: StatisticsViewModel(coreDataStack: coreDataStack)),
+                title: L10n.TabBar.statistics,
+                imageName: "rabbit_icon"
+            )
         ]
     }
 

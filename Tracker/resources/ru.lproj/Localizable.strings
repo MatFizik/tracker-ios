@@ -38,6 +38,8 @@
 
 /* Статистика */
 "statistics.title" = "Статистика";
+"statistics.emptyState" = "Анализировать пока нечего";
+"statistics.completedTrackers" = "Трекеров завершено";
 
 /* Создание привычки */
 "newHabit.title" = "Новая привычка";
