@@ -11,6 +11,7 @@
 "common.done" = "Готово";
 "common.cancel" = "Отменить";
 "common.create" = "Создать";
+"common.save" = "Сохранить";
 
 /* Онбординг */
 "onboarding.page1.text" = "Отслеживайте только то, что хотите";
@@ -21,12 +22,17 @@
 "trackers.title" = "Трекеры";
 "trackers.searchPlaceholder" = "Поиск";
 "trackers.emptyState" = "Что будем отслеживать?";
+"trackers.contextMenu.edit" = "Редактировать";
+"trackers.contextMenu.delete" = "Удалить";
+"trackers.deleteAlert.message" = "Уверены что хотите удалить трекер?";
+"trackers.deleteAlert.delete" = "Удалить";
 
 /* Статистика */
 "statistics.title" = "Статистика";
 
 /* Создание привычки */
 "newHabit.title" = "Новая привычка";
+"newHabit.editTitle" = "Редактирование привычки";
 "newHabit.namePlaceholder" = "Введите название трекера";
 "newHabit.category" = "Категория";
 "newHabit.schedule" = "Расписание";

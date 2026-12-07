@@ -16,6 +16,13 @@ final class TrackerCell: UICollectionViewCell {
 
     weak var delegate: TrackerCellDelegate?
 
+    // Превью для контекстного меню: подсвечиваем только цветную карточку, без счётчика и кнопки
+    var contextMenuPreview: UITargetedPreview {
+        let parameters = UIPreviewParameters()
+        parameters.visiblePath = UIBezierPath(roundedRect: cardView.bounds, cornerRadius: cardView.layer.cornerRadius)
+        return UITargetedPreview(view: cardView, parameters: parameters)
+    }
+
     private let cardView: UIView = {
         let view = UIView()
         view.layer.cornerRadius = 16

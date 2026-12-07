@@ -1,9 +1,16 @@
 import UIKit
 
+// Данные трекера, который открыли на редактирование
+struct TrackerToEdit {
+    let tracker: Tracker
+    let categoryTitle: String
+    let completedDays: Int
+}
+
 final class NewHabitViewModel {
 
     var onStateChanged: (() -> Void)?
-    var onTrackerCreated: ((Tracker, String) -> Void)?
+    var onTrackerSaved: ((Tracker, String) -> Void)?
 
     let emojis = TrackerPalette.emojis
     let colors = TrackerPalette.colors
@@ -11,12 +18,30 @@ final class NewHabitViewModel {
     private(set) var categoryTitle: String?
     private(set) var selectedEmojiIndex: Int?
     private(set) var selectedColorIndex: Int?
+    private(set) var name = ""
+
+    var isEditing: Bool {
+        editing != nil
+    }
+
+    var title: String {
+        isEditing ? L10n.NewHabit.editTitle : L10n.NewHabit.title
+    }
+
+    var saveButtonTitle: String {
+        isEditing ? L10n.Common.save : L10n.Common.create
+    }
+
+    // Счётчик выполненных дней показываем только при редактировании
+    var completedDaysText: String? {
+        editing.map { L10n.TrackerCell.daysCount($0.completedDays) }
+    }
 
     var scheduleText: String? {
         schedule.isEmpty ? nil : schedule.scheduleText
     }
 
-    var isCreateEnabled: Bool {
+    var isSaveEnabled: Bool {
         !trimmedName.isEmpty
             && categoryTitle != nil
             && !schedule.isEmpty
@@ -25,15 +50,26 @@ final class NewHabitViewModel {
     }
 
     private let categoryStore: TrackerCategoryStore
-    private var name = ""
+    private let editing: TrackerToEdit?
     private var schedule: Set<Weekday> = []
 
     private var trimmedName: String {
         name.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    init(categoryStore: TrackerCategoryStore) {
+    /// - Parameter editing: трекер для редактирования; `nil` — создание нового
+    init(categoryStore: TrackerCategoryStore, editing: TrackerToEdit? = nil) {
         self.categoryStore = categoryStore
+        self.editing = editing
+
+        if let editing {
+            let tracker = editing.tracker
+            name = tracker.name
+            categoryTitle = editing.categoryTitle
+            schedule = tracker.schedule
+            selectedEmojiIndex = emojis.firstIndex(of: tracker.emoji)
+            selectedColorIndex = colors.firstIndex { $0.hexString == tracker.color.hexString }
+        }
     }
 
     func didChangeName(_ name: String) {
@@ -69,21 +105,22 @@ final class NewHabitViewModel {
         return viewModel
     }
 
-    func createTracker() {
+    func saveTracker() {
         guard
-            isCreateEnabled,
+            isSaveEnabled,
             let categoryTitle,
             let emojiIndex = selectedEmojiIndex,
             let colorIndex = selectedColorIndex
         else { return }
 
         let tracker = Tracker(
-            id: UUID(),
+            // При редактировании id сохраняем, чтобы не потерять отметки трекера
+            id: editing?.tracker.id ?? UUID(),
             name: trimmedName,
             color: colors[colorIndex],
             emoji: emojis[emojiIndex],
             schedule: schedule
         )
-        onTrackerCreated?(tracker, categoryTitle)
+        onTrackerSaved?(tracker, categoryTitle)
     }
 }

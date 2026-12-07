@@ -34,9 +34,9 @@ final class NewHabitViewController: UIViewController {
 
     private let viewModel: NewHabitViewModel
 
-    private let titleLabel: UILabel = {
+    private lazy var titleLabel: UILabel = {
         let label = UILabel()
-        label.text = L10n.NewHabit.title
+        label.text = viewModel.title
         label.font = .systemFont(ofSize: 16, weight: .medium)
         label.textColor = .blackDay
         label.textAlignment = .center
@@ -56,6 +56,18 @@ final class NewHabitViewController: UIViewController {
         let view = UIView()
         view.translatesAutoresizingMaskIntoConstraints = false
         return view
+    }()
+
+    // Счётчик выполненных дней: виден только при редактировании
+    private lazy var completedDaysLabel: UILabel = {
+        let label = UILabel()
+        label.text = viewModel.completedDaysText
+        label.isHidden = !viewModel.isEditing
+        label.font = .systemFont(ofSize: 32, weight: .bold)
+        label.textColor = .blackDay
+        label.textAlignment = .center
+        label.translatesAutoresizingMaskIntoConstraints = false
+        return label
     }()
 
     private let nameField: UITextField = {
@@ -104,7 +116,7 @@ final class NewHabitViewController: UIViewController {
     }()
 
     private let cancelButton = ActionButton(title: L10n.Common.cancel, style: .cancel)
-    private let createButton = ActionButton(title: L10n.Common.create, style: .primary)
+    private lazy var createButton = ActionButton(title: viewModel.saveButtonTitle, style: .primary)
 
     private lazy var buttonsStack: UIStackView = {
         let stack = UIStackView(arrangedSubviews: [cancelButton, createButton])
@@ -128,6 +140,7 @@ final class NewHabitViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .white
+        nameField.text = viewModel.name
         setupActions()
         setupLayout()
         bind()
@@ -171,6 +184,7 @@ final class NewHabitViewController: UIViewController {
         view.addSubviews([titleLabel, scrollView])
         scrollView.addSubview(contentView)
         contentView.addSubviews([
+            completedDaysLabel,
             nameField,
             tableView,
             emojiTitleLabel,
@@ -195,7 +209,14 @@ final class NewHabitViewController: UIViewController {
             contentView.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor),
             contentView.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor),
 
-            nameField.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 24),
+            completedDaysLabel.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 24),
+            completedDaysLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
+            completedDaysLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -16),
+
+            // При создании счётчика нет, и поле названия поднимается к верху
+            viewModel.isEditing
+                ? nameField.topAnchor.constraint(equalTo: completedDaysLabel.bottomAnchor, constant: 40)
+                : nameField.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 24),
             nameField.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
             nameField.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -16),
             nameField.heightAnchor.constraint(equalToConstant: 75),
@@ -245,7 +266,7 @@ final class NewHabitViewController: UIViewController {
         tableView.reloadData()
         emojiCollectionView.reloadData()
         colorCollectionView.reloadData()
-        createButton.isEnabled = viewModel.isCreateEnabled
+        createButton.isEnabled = viewModel.isSaveEnabled
     }
 
     private func openCategories() {
@@ -273,8 +294,8 @@ final class NewHabitViewController: UIViewController {
     }
 
     @objc private func didTapCreate() {
-        guard viewModel.isCreateEnabled else { return }
-        viewModel.createTracker()
+        guard viewModel.isSaveEnabled else { return }
+        viewModel.saveTracker()
         dismiss(animated: true)
     }
 }

@@ -76,10 +76,37 @@ final class TrackersViewModel {
 
     func makeNewHabitViewModel() -> NewHabitViewModel {
         let viewModel = NewHabitViewModel(categoryStore: TrackerCategoryStore(coreDataStack: coreDataStack))
-        viewModel.onTrackerCreated = { [weak self] tracker, categoryTitle in
+        viewModel.onTrackerSaved = { [weak self] tracker, categoryTitle in
             self?.addTracker(tracker, toCategory: categoryTitle)
         }
         return viewModel
+    }
+
+    // Тот же экран, что и для создания, но заполненный данными трекера
+    func makeEditHabitViewModel(at indexPath: IndexPath) -> NewHabitViewModel {
+        let category = visibleCategories[indexPath.section]
+        let cellViewModel = cellViewModel(at: indexPath)
+        let viewModel = NewHabitViewModel(
+            categoryStore: TrackerCategoryStore(coreDataStack: coreDataStack),
+            editing: TrackerToEdit(
+                tracker: cellViewModel.tracker,
+                categoryTitle: category.title,
+                completedDays: cellViewModel.completedDays
+            )
+        )
+        viewModel.onTrackerSaved = { [weak self] tracker, categoryTitle in
+            self?.updateTracker(tracker, categoryTitle: categoryTitle)
+        }
+        return viewModel
+    }
+
+    func deleteTracker(at indexPath: IndexPath) {
+        let tracker = visibleCategories[indexPath.section].trackers[indexPath.item]
+        do {
+            try trackerStore.deleteTracker(withId: tracker.id)
+        } catch {
+            print("Не удалось удалить трекер: \(error)")
+        }
     }
 
     private func reloadFromStores() {
@@ -110,6 +137,14 @@ final class TrackersViewModel {
             try trackerStore.addNewTracker(tracker, toCategoryWithTitle: title)
         } catch {
             print("Не удалось сохранить трекер: \(error)")
+        }
+    }
+
+    private func updateTracker(_ tracker: Tracker, categoryTitle: String) {
+        do {
+            try trackerStore.updateTracker(tracker, categoryTitle: categoryTitle)
+        } catch {
+            print("Не удалось обновить трекер: \(error)")
         }
     }
 

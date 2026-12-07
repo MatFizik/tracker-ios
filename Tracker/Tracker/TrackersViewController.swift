@@ -164,6 +164,26 @@ final class TrackersViewController: UIViewController {
         let newHabitViewController = NewHabitViewController(viewModel: viewModel.makeNewHabitViewModel())
         present(newHabitViewController, animated: true)
     }
+
+    // MARK: - Context Menu Actions
+
+    private func editTracker(at indexPath: IndexPath) {
+        let editViewController = NewHabitViewController(viewModel: viewModel.makeEditHabitViewModel(at: indexPath))
+        present(editViewController, animated: true)
+    }
+
+    private func confirmDeleteTracker(at indexPath: IndexPath) {
+        let alert = UIAlertController(
+            title: nil,
+            message: L10n.Trackers.DeleteAlert.message,
+            preferredStyle: .actionSheet
+        )
+        alert.addAction(UIAlertAction(title: L10n.Trackers.DeleteAlert.delete, style: .destructive) { [weak self] _ in
+            self?.viewModel.deleteTracker(at: indexPath)
+        })
+        alert.addAction(UIAlertAction(title: L10n.Common.cancel, style: .cancel))
+        present(alert, animated: true)
+    }
 }
 
 // MARK: - UICollectionViewDataSource
@@ -258,6 +278,44 @@ extension TrackersViewController: UICollectionViewDelegateFlowLayout {
         referenceSizeForHeaderInSection section: Int
     ) -> CGSize {
         CGSize(width: collectionView.bounds.width, height: Layout.headerHeight)
+    }
+}
+
+// MARK: - UICollectionViewDelegate (контекстное меню)
+
+extension TrackersViewController {
+    func collectionView(
+        _ collectionView: UICollectionView,
+        contextMenuConfigurationForItemsAt indexPaths: [IndexPath],
+        point: CGPoint
+    ) -> UIContextMenuConfiguration? {
+        guard let indexPath = indexPaths.first else { return nil }
+
+        return UIContextMenuConfiguration(identifier: indexPath as NSIndexPath, previewProvider: nil) { [weak self] _ in
+            let editAction = UIAction(title: L10n.Trackers.ContextMenu.edit) { _ in
+                self?.editTracker(at: indexPath)
+            }
+            let deleteAction = UIAction(title: L10n.Trackers.ContextMenu.delete, attributes: .destructive) { _ in
+                self?.confirmDeleteTracker(at: indexPath)
+            }
+            return UIMenu(children: [editAction, deleteAction])
+        }
+    }
+
+    func collectionView(
+        _ collectionView: UICollectionView,
+        contextMenuConfiguration configuration: UIContextMenuConfiguration,
+        highlightPreviewForItemAt indexPath: IndexPath
+    ) -> UITargetedPreview? {
+        (collectionView.cellForItem(at: indexPath) as? TrackerCell)?.contextMenuPreview
+    }
+
+    func collectionView(
+        _ collectionView: UICollectionView,
+        contextMenuConfiguration configuration: UIContextMenuConfiguration,
+        dismissalPreviewForItemAt indexPath: IndexPath
+    ) -> UITargetedPreview? {
+        (collectionView.cellForItem(at: indexPath) as? TrackerCell)?.contextMenuPreview
     }
 }
 
