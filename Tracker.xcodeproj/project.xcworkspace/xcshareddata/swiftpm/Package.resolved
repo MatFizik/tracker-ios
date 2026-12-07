@@ -1,6 +1,15 @@
 {
-  "originHash" : "b3b3cc3d4df5421245871be8703c175b3fd9df5a00d657ec9f3cee081b876d4b",
+  "originHash" : "1380b8a177abcae79b3b1bb2675fc77add56c00795dc21ff2bc6dbc222ec4e4b",
   "pins" : [
+    {
+      "identity" : "appmetrica-sdk-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/appmetrica/appmetrica-sdk-ios",
+      "state" : {
+        "revision" : "58fc7181cf637ed7017e6485e5c34bf11fcc607e",
+        "version" : "7.0.0"
+      }
+    },
     {
       "identity" : "kanna",
       "kind" : "remoteSourceControl",
@@ -17,6 +26,15 @@
       "state" : {
         "revision" : "90b087b1e39069684b1ff4bf915c2aae594f2d60",
         "version" : "1.1.3"
+      }
+    },
+    {
+      "identity" : "kscrash",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/kstenerud/KSCrash",
+      "state" : {
+        "revision" : "95a8895d75f3c22aa9ad9f2a15d2fbd97b0a55e2",
+        "version" : "2.5.1"
       }
     },
     {
@@ -89,6 +107,15 @@
       "state" : {
         "revision" : "4fb9e7cbb4b8f5a7354005db39447f570d6b3e19",
         "version" : "1.7.3"
+      }
+    },
+    {
+      "identity" : "swift-protobuf",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-protobuf",
+      "state" : {
+        "revision" : "e4042831ebb4b6774a88d8c7fa75df6e1b25cd1b",
+        "version" : "1.42.1"
       }
     },
     {

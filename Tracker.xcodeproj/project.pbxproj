@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		03AF1280AAAA000000000003 /* Strings+Generated.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03AF1280AAAA000000000002 /* Strings+Generated.swift */; };
 		03AF1290BBBB000000000003 /* SnapshotTesting in Frameworks */ = {isa = PBXBuildFile; productRef = 03AF1290BBBB000000000002 /* SnapshotTesting */; };
+		03AF12A0CCCC000000000003 /* AppMetricaCore in Frameworks */ = {isa = PBXBuildFile; productRef = 03AF12A0CCCC000000000002 /* AppMetricaCore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -71,6 +72,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				03AF12A0CCCC000000000003 /* AppMetricaCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -142,6 +144,7 @@
 			);
 			name = Tracker;
 			packageProductDependencies = (
+				03AF12A0CCCC000000000002 /* AppMetricaCore */,
 			);
 			productName = Tracker;
 			productReference = 03C838A6307A4B5C0067C600 /* Tracker.app */;
@@ -230,6 +233,7 @@
 			packageReferences = (
 				03AF127330AF68D900606F68 /* XCRemoteSwiftPackageReference "SwiftGen" */,
 				03AF1290BBBB000000000001 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */,
+				03AF12A0CCCC000000000001 /* XCRemoteSwiftPackageReference "appmetrica-sdk-ios" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 03C838A7307A4B5C0067C600 /* Products */;
@@ -669,6 +673,14 @@
 				minimumVersion = 1.19.7;
 			};
 		};
+		03AF12A0CCCC000000000001 /* XCRemoteSwiftPackageReference "appmetrica-sdk-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/appmetrica/appmetrica-sdk-ios";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 7.0.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -676,6 +688,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 03AF1290BBBB000000000001 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */;
 			productName = SnapshotTesting;
+		};
+		03AF12A0CCCC000000000002 /* AppMetricaCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 03AF12A0CCCC000000000001 /* XCRemoteSwiftPackageReference "appmetrica-sdk-ios" */;
+			productName = AppMetricaCore;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

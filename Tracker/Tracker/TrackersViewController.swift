@@ -19,6 +19,7 @@ final class TrackersViewController: UIViewController {
     }
 
     private let viewModel: TrackersViewModel
+    private let analyticsService = AnalyticsService()
 
     private let searchField: UISearchTextField = {
         let field = UISearchTextField()
@@ -79,6 +80,16 @@ final class TrackersViewController: UIViewController {
         buildView()
         bind()
         updateView()
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        analyticsService.report(.open, screen: .main)
+    }
+
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        analyticsService.report(.close, screen: .main)
     }
 
     // MARK: - Binding
@@ -203,11 +214,13 @@ final class TrackersViewController: UIViewController {
     }
 
     @objc private func didTapFilters() {
+        analyticsService.report(.click, screen: .main, item: .filter)
         let filtersViewController = FiltersViewController(viewModel: viewModel.makeFiltersViewModel())
         present(filtersViewController, animated: true)
     }
 
     @objc private func didTapAdd() {
+        analyticsService.report(.click, screen: .main, item: .addTrack)
         let newHabitViewController = NewHabitViewController(viewModel: viewModel.makeNewHabitViewModel())
         present(newHabitViewController, animated: true)
     }
@@ -215,11 +228,13 @@ final class TrackersViewController: UIViewController {
     // MARK: - Context Menu Actions
 
     private func editTracker(at indexPath: IndexPath) {
+        analyticsService.report(.click, screen: .main, item: .edit)
         let editViewController = NewHabitViewController(viewModel: viewModel.makeEditHabitViewModel(at: indexPath))
         present(editViewController, animated: true)
     }
 
     private func confirmDeleteTracker(at indexPath: IndexPath) {
+        analyticsService.report(.click, screen: .main, item: .delete)
         let alert = UIAlertController(
             title: nil,
             message: L10n.Trackers.DeleteAlert.message,
@@ -371,6 +386,7 @@ extension TrackersViewController {
 extension TrackersViewController: TrackerCellDelegate {
     func trackerCellDidTapDone(_ cell: TrackerCell) {
         guard let indexPath = collectionView.indexPath(for: cell) else { return }
+        analyticsService.report(.click, screen: .main, item: .track)
         viewModel.didTapDone(at: indexPath)
     }
 }
