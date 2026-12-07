@@ -26,7 +26,7 @@ final class TrackersViewController: UIViewController {
 
     private lazy var collectionView: UICollectionView = {
         let collectionView = UICollectionView(frame: .zero, collectionViewLayout: UICollectionViewFlowLayout())
-        collectionView.backgroundColor = .white
+        collectionView.backgroundColor = .ypWhite
         collectionView.keyboardDismissMode = .onDrag
         collectionView.register(TrackerCell.self, forCellWithReuseIdentifier: TrackerCell.reuseIdentifier)
         collectionView.register(
@@ -58,7 +58,7 @@ final class TrackersViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .white
+        view.backgroundColor = .ypWhite
         buildAppBar()
         buildView()
         bind()
@@ -90,9 +90,9 @@ final class TrackersViewController: UIViewController {
             target: self,
             action: #selector(didTapAdd)
         )
-        addButton.tintColor = .blackDay
+        addButton.tintColor = .ypBlack
         navigationItem.leftBarButtonItem = addButton
-        navigationItem.rightBarButtonItem = UIBarButtonItem(customView: makeDatePicker())
+        navigationItem.rightBarButtonItem = UIBarButtonItem(customView: makeDatePickerContainer())
     }
 
     private func buildView() {
@@ -117,12 +117,35 @@ final class TrackersViewController: UIViewController {
         ])
     }
 
+    // По макету дата всегда на светлой плашке с тёмным текстом: сам пикер держим в светлом стиле,
+    // а в тёмной теме подкладываем под него светлый фон (контейнер, в отличие от пикера, видит тёмную тему)
+    private func makeDatePickerContainer() -> UIView {
+        let datePicker = makeDatePicker()
+        datePicker.translatesAutoresizingMaskIntoConstraints = false
+
+        let container = UIView()
+        container.backgroundColor = UIColor { traits in
+            traits.userInterfaceStyle == .dark ? .ypLightGray : .clear
+        }
+        container.layer.cornerRadius = 8
+        container.addSubview(datePicker)
+
+        NSLayoutConstraint.activate([
+            datePicker.topAnchor.constraint(equalTo: container.topAnchor),
+            datePicker.bottomAnchor.constraint(equalTo: container.bottomAnchor),
+            datePicker.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+            datePicker.trailingAnchor.constraint(equalTo: container.trailingAnchor)
+        ])
+        return container
+    }
+
     private func makeDatePicker() -> UIDatePicker {
         let datePicker = UIDatePicker()
         datePicker.datePickerMode = .date
         datePicker.preferredDatePickerStyle = .compact
         datePicker.locale = Locale(identifier: "ru_RU")
         datePicker.date = viewModel.currentDate
+        datePicker.overrideUserInterfaceStyle = .light
         datePicker.addTarget(self, action: #selector(didChangeDate(_:)), for: .valueChanged)
 
         return datePicker

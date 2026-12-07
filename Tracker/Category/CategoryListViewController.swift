@@ -31,6 +31,8 @@ final class CategoryListViewController: UIViewController {
 
     private let emptyStateView: EmptyStateView = {
         let view = EmptyStateView(text: L10n.CategoryList.emptyState)
+        // Экран категорий пока только в светлой теме
+        view.overrideUserInterfaceStyle = .light
         view.translatesAutoresizingMaskIntoConstraints = false
         return view
     }()

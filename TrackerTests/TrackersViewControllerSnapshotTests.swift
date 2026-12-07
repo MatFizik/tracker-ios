@@ -35,14 +35,33 @@ final class TrackersViewControllerSnapshotTests: XCTestCase {
 
     func testEmptyState() {
         // Хранилище в памяти: тест не видит и не трогает данные приложения
-        let coreDataStack = CoreDataStack(inMemory: true)
-
-        let controller = makeController(coreDataStack: coreDataStack)
+        let controller = makeController(coreDataStack: CoreDataStack(inMemory: true))
 
         assertSnapshot(of: controller, as: .image(on: .iPhone13, traits: .init(userInterfaceStyle: .light)))
     }
 
+    func testEmptyStateDark() {
+        let controller = makeController(coreDataStack: CoreDataStack(inMemory: true))
+
+        assertSnapshot(of: controller, as: .image(on: .iPhone13, traits: .init(userInterfaceStyle: .dark)))
+    }
+
     func testTrackerCompletedToday() throws {
+        let controller = makeController(coreDataStack: try makeStackWithCompletedTracker())
+
+        assertSnapshot(of: controller, as: .image(on: .iPhone13, traits: .init(userInterfaceStyle: .light)))
+    }
+
+    func testTrackerCompletedTodayDark() throws {
+        let controller = makeController(coreDataStack: try makeStackWithCompletedTracker())
+
+        assertSnapshot(of: controller, as: .image(on: .iPhone13, traits: .init(userInterfaceStyle: .dark)))
+    }
+
+    // MARK: - Helpers
+
+    // Хранилище с одним трекером, выполненным в день fixedDate
+    private func makeStackWithCompletedTracker() throws -> CoreDataStack {
         let coreDataStack = CoreDataStack(inMemory: true)
         let categoryStore = TrackerCategoryStore(coreDataStack: coreDataStack)
         let trackerStore = TrackerStore(coreDataStack: coreDataStack, categoryStore: categoryStore)
@@ -51,13 +70,8 @@ final class TrackersViewControllerSnapshotTests: XCTestCase {
         try recordStore.addRecord(
             TrackerRecord(trackerId: tracker.id, date: Calendar.current.startOfDay(for: fixedDate))
         )
-
-        let controller = makeController(coreDataStack: coreDataStack)
-
-        assertSnapshot(of: controller, as: .image(on: .iPhone13, traits: .init(userInterfaceStyle: .light)))
+        return coreDataStack
     }
-
-    // MARK: - Helpers
 
     // Экран трекеров в навигационном контроллере, как в приложении: с большим заголовком, кнопкой «+» и датой
     private func makeController(coreDataStack: CoreDataStack) -> UIViewController {
