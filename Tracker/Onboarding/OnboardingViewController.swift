@@ -19,7 +19,7 @@ final class OnboardingViewController: UIPageViewController, UIPageViewController
     }()
 
     private lazy var finishButton: ActionButton = {
-        let button = ActionButton(title: "Вот это технологии!", style: .primary)
+        let button = ActionButton(title: NSLocalizedString("onboarding.finishButton", comment: ""), style: .primary)
         button.addTarget(self, action: #selector(didTapFinishButton), for: .touchUpInside)
         return button
     }()

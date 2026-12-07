@@ -6,7 +6,7 @@ final class CategoryListViewController: UIViewController {
 
     private let titleLabel: UILabel = {
         let label = UILabel()
-        label.text = "Категория"
+        label.text = NSLocalizedString("categoryList.title", comment: "")
         label.font = .systemFont(ofSize: 16, weight: .medium)
         label.textColor = .blackDay
         label.textAlignment = .center
@@ -30,12 +30,12 @@ final class CategoryListViewController: UIViewController {
     }()
 
     private let emptyStateView: EmptyStateView = {
-        let view = EmptyStateView(text: "Привычки и события можно\nобъединить по смыслу")
+        let view = EmptyStateView(text: NSLocalizedString("categoryList.emptyState", comment: ""))
         view.translatesAutoresizingMaskIntoConstraints = false
         return view
     }()
 
-    private let addButton = ActionButton(title: "Добавить категорию", style: .primary)
+    private let addButton = ActionButton(title: NSLocalizedString("categoryList.addButton", comment: ""), style: .primary)
 
     init(viewModel: CategoryListViewModel) {
         self.viewModel = viewModel

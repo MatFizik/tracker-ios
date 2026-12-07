@@ -129,14 +129,7 @@ final class TrackerCell: UICollectionViewCell {
     }
 
     private func daysText(_ count: Int) -> String {
-        let mod10 = count % 10
-        let mod100 = count % 100
-        if mod10 == 1 && mod100 != 11 {
-            return "\(count) день"
-        }
-        if (2...4).contains(mod10) && !(12...14).contains(mod100) {
-            return "\(count) дня"
-        }
-        return "\(count) дней"
+        let format = NSLocalizedString("trackerCell.daysCount", comment: "")
+        return String.localizedStringWithFormat(format, count)
     }
 }

@@ -10,8 +10,8 @@ final class OnboardingViewModel {
     var onFinish: (() -> Void)?
 
     let pages = [
-        OnboardingPage(imageName: "onboarding_blue", text: "Отслеживайте только то, что хотите"),
-        OnboardingPage(imageName: "onboarding_red", text: "Даже если это не литры воды и йога")
+        OnboardingPage(imageName: "onboarding_blue", text: NSLocalizedString("onboarding.page1.text", comment: "")),
+        OnboardingPage(imageName: "onboarding_red", text: NSLocalizedString("onboarding.page2.text", comment: ""))
     ]
 
     private let storage: OnboardingStorage

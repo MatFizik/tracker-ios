@@ -12,7 +12,7 @@ final class ScheduleViewController: UIViewController {
 
     private let titleLabel: UILabel = {
         let label = UILabel()
-        label.text = "Расписание"
+        label.text = NSLocalizedString("schedule.title", comment: "")
         label.font = .systemFont(ofSize: 16, weight: .medium)
         label.textColor = .blackDay
         label.textAlignment = .center
@@ -35,7 +35,7 @@ final class ScheduleViewController: UIViewController {
         return tableView
     }()
 
-    private let doneButton = ActionButton(title: "Готово", style: .primary)
+    private let doneButton = ActionButton(title: NSLocalizedString("common.done", comment: ""), style: .primary)
 
     init(viewModel: ScheduleViewModel) {
         self.viewModel = viewModel

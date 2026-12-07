@@ -6,7 +6,7 @@ final class NewCategoryViewController: UIViewController {
 
     private let titleLabel: UILabel = {
         let label = UILabel()
-        label.text = "Новая категория"
+        label.text = NSLocalizedString("newCategory.title", comment: "")
         label.font = .systemFont(ofSize: 16, weight: .medium)
         label.textColor = .blackDay
         label.textAlignment = .center
@@ -16,7 +16,7 @@ final class NewCategoryViewController: UIViewController {
 
     private let nameField: UITextField = {
         let field = UITextField()
-        field.placeholder = "Введите название категории"
+        field.placeholder = NSLocalizedString("newCategory.namePlaceholder", comment: "")
         field.font = .systemFont(ofSize: 17)
         field.textColor = .blackDay
         field.backgroundColor = .backgroundDay
@@ -29,7 +29,7 @@ final class NewCategoryViewController: UIViewController {
         return field
     }()
 
-    private let doneButton = ActionButton(title: "Готово", style: .primary)
+    private let doneButton = ActionButton(title: NSLocalizedString("common.done", comment: ""), style: .primary)
 
     init(viewModel: NewCategoryViewModel) {
         self.viewModel = viewModel

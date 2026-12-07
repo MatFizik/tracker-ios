@@ -200,14 +200,18 @@
 				};
 			};
 			buildConfigurationList = 03C838A1307A4B5C0067C600 /* Build configuration list for PBXProject "Tracker" */;
-			developmentRegion = en;
+			developmentRegion = ru;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
 				Base,
+				ru,
 			);
 			mainGroup = 03C8389D307A4B5C0067C600;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				03AF127330AF68D900606F68 /* XCRemoteSwiftPackageReference "SwiftGen" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 03C838A7307A4B5C0067C600 /* Products */;
 			projectDirPath = "";
@@ -599,6 +603,17 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		03AF127330AF68D900606F68 /* XCRemoteSwiftPackageReference "SwiftGen" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SwiftGen/SwiftGen.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 6.6.3;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
 	};
 	rootObject = 03C8389E307A4B5C0067C600 /* Project object */;
 }

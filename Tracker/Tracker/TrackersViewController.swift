@@ -19,7 +19,7 @@ final class TrackersViewController: UIViewController {
 
     private let searchField: UISearchTextField = {
         let field = UISearchTextField()
-        field.placeholder = "Поиск"
+        field.placeholder = NSLocalizedString("trackers.searchPlaceholder", comment: "")
         field.translatesAutoresizingMaskIntoConstraints = false
         return field
     }()
@@ -82,7 +82,7 @@ final class TrackersViewController: UIViewController {
     // MARK: - UI
 
     private func buildAppBar() {
-        navigationItem.title = "Трекеры"
+        navigationItem.title = NSLocalizedString("trackers.title", comment: "")
 
         let addButton = UIBarButtonItem(
             image: UIImage(systemName: SystemImageName.plus, withConfiguration: UIImage.SymbolConfiguration(weight: .semibold)),

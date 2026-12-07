@@ -26,10 +26,10 @@ final class TabBarController: UITabBarController {
         viewControllers = [
             makeTab(
                 controller: TrackersViewController(viewModel: TrackersViewModel(coreDataStack: coreDataStack)),
-                title: "Трекеры",
+                title: NSLocalizedString("tabBar.trackers", comment: ""),
                 imageName: "circle_icon"
             ),
-            makeTab(controller: StatisticsViewController(), title: "Статистика", imageName: "rabbit_icon")
+            makeTab(controller: StatisticsViewController(), title: NSLocalizedString("tabBar.statistics", comment: ""), imageName: "rabbit_icon")
         ]
     }
 
