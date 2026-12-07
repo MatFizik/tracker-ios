@@ -184,7 +184,8 @@ final class TrackersViewController: UIViewController {
         let datePicker = UIDatePicker()
         datePicker.datePickerMode = .date
         datePicker.preferredDatePickerStyle = .compact
-        datePicker.locale = Locale(identifier: "ru_RU")
+        // Формат даты — по языку интерфейса приложения (ru или en)
+        datePicker.locale = Locale(identifier: Bundle.main.preferredLocalizations.first ?? "ru")
         datePicker.date = viewModel.currentDate
         datePicker.overrideUserInterfaceStyle = .light
         datePicker.addTarget(self, action: #selector(didChangeDate(_:)), for: .valueChanged)
