@@ -13,6 +13,9 @@ final class TrackersViewController: UIViewController {
         static let interitemSpacing: CGFloat = 9
         static let cellHeight: CGFloat = 148
         static let headerHeight: CGFloat = 46
+        static let filtersButtonHeight: CGFloat = 50
+        static let filtersButtonWidth: CGFloat = 114
+        static let filtersButtonBottomInset: CGFloat = 16
     }
 
     private let viewModel: TrackersViewModel
@@ -46,6 +49,19 @@ final class TrackersViewController: UIViewController {
         return view
     }()
 
+    private let filtersButton: UIButton = {
+        let button = UIButton(type: .system)
+        button.setTitle(L10n.Trackers.filtersButton, for: .normal)
+        button.setTitleColor(.white, for: .normal)
+        button.titleLabel?.font = .systemFont(ofSize: 17)
+        button.backgroundColor = .ypBlue
+        button.layer.cornerRadius = 16
+        button.translatesAutoresizingMaskIntoConstraints = false
+        return button
+    }()
+
+    private lazy var datePicker = makeDatePicker()
+
     init(viewModel: TrackersViewModel) {
         self.viewModel = viewModel
         super.init(nibName: nil, bundle: nil)
@@ -71,11 +87,25 @@ final class TrackersViewController: UIViewController {
         viewModel.onTrackersChanged = { [weak self] in
             self?.updateView()
         }
+        viewModel.onDateChanged = { [weak self] date in
+            self?.datePicker.date = date
+        }
     }
 
     private func updateView() {
+        switch viewModel.emptyState {
+        case .none:
+            break
+        case .noTrackers:
+            emptyStateView.configure(text: L10n.Trackers.emptyState, image: EmptyStateView.defaultImage)
+        case .nothingFound:
+            emptyStateView.configure(text: L10n.Trackers.nothingFound, image: EmptyStateView.nothingFoundImage)
+        }
         emptyStateView.isHidden = !viewModel.isEmpty
         collectionView.isHidden = viewModel.isEmpty
+        // Кнопку прячем, только если на этот день трекеров нет вообще:
+        // если их скрыл фильтр, через кнопку его нужно иметь возможность сбросить
+        filtersButton.isHidden = !viewModel.hasTrackersForCurrentDay
         collectionView.reloadData()
     }
 
@@ -97,7 +127,11 @@ final class TrackersViewController: UIViewController {
 
     private func buildView() {
         searchField.addTarget(self, action: #selector(didChangeSearchText), for: .editingChanged)
-        view.addSubviews([searchField, collectionView, emptyStateView])
+        filtersButton.addTarget(self, action: #selector(didTapFilters), for: .touchUpInside)
+        view.addSubviews([searchField, collectionView, emptyStateView, filtersButton])
+
+        // Отступ снизу, чтобы последние ячейки можно было прокрутить выше кнопки «Фильтры»
+        collectionView.contentInset.bottom = Layout.filtersButtonHeight + Layout.filtersButtonBottomInset * 2
 
         NSLayoutConstraint.activate([
             searchField.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 7),
@@ -113,14 +147,21 @@ final class TrackersViewController: UIViewController {
             emptyStateView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             emptyStateView.centerYAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerYAnchor),
             emptyStateView.leadingAnchor.constraint(greaterThanOrEqualTo: view.leadingAnchor, constant: 16),
-            emptyStateView.trailingAnchor.constraint(lessThanOrEqualTo: view.trailingAnchor, constant: -16)
+            emptyStateView.trailingAnchor.constraint(lessThanOrEqualTo: view.trailingAnchor, constant: -16),
+
+            filtersButton.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            filtersButton.bottomAnchor.constraint(
+                equalTo: view.safeAreaLayoutGuide.bottomAnchor,
+                constant: -Layout.filtersButtonBottomInset
+            ),
+            filtersButton.heightAnchor.constraint(equalToConstant: Layout.filtersButtonHeight),
+            filtersButton.widthAnchor.constraint(equalToConstant: Layout.filtersButtonWidth)
         ])
     }
 
     // По макету дата всегда на светлой плашке с тёмным текстом: сам пикер держим в светлом стиле,
     // а в тёмной теме подкладываем под него светлый фон (контейнер, в отличие от пикера, видит тёмную тему)
     private func makeDatePickerContainer() -> UIView {
-        let datePicker = makeDatePicker()
         datePicker.translatesAutoresizingMaskIntoConstraints = false
 
         let container = UIView()
@@ -158,6 +199,11 @@ final class TrackersViewController: UIViewController {
 
     @objc private func didChangeSearchText() {
         viewModel.didChangeSearchText(searchField.text ?? "")
+    }
+
+    @objc private func didTapFilters() {
+        let filtersViewController = FiltersViewController(viewModel: viewModel.makeFiltersViewModel())
+        present(filtersViewController, animated: true)
     }
 
     @objc private func didTapAdd() {

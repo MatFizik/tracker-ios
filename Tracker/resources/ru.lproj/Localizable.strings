@@ -22,10 +22,19 @@
 "trackers.title" = "Трекеры";
 "trackers.searchPlaceholder" = "Поиск";
 "trackers.emptyState" = "Что будем отслеживать?";
+"trackers.nothingFound" = "Ничего не найдено";
+"trackers.filtersButton" = "Фильтры";
 "trackers.contextMenu.edit" = "Редактировать";
 "trackers.contextMenu.delete" = "Удалить";
 "trackers.deleteAlert.message" = "Уверены что хотите удалить трекер?";
 "trackers.deleteAlert.delete" = "Удалить";
+
+/* Фильтры */
+"filters.title" = "Фильтры";
+"filters.all" = "Все трекеры";
+"filters.today" = "Трекеры на сегодня";
+"filters.completed" = "Завершённые";
+"filters.uncompleted" = "Незавершённые";
 
 /* Статистика */
 "statistics.title" = "Статистика";

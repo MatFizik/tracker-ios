@@ -6,14 +6,32 @@ struct TrackerCellViewModel {
     let completedDays: Int
 }
 
+// Какую заглушку показать вместо списка
+enum TrackersEmptyState {
+    case none
+    // На выбранный день трекеров нет совсем
+    case noTrackers
+    // Трекеры на день есть, но поиск или фильтр ничего не оставили
+    case nothingFound
+}
+
 final class TrackersViewModel {
 
     var onTrackersChanged: (() -> Void)?
+    var onDateChanged: ((Date) -> Void)?
 
     private(set) var visibleCategories: [TrackerCategory] = []
+    private(set) var selectedFilter: TrackerFilter = .all
+    // Есть ли трекеры на выбранный день без учёта поиска и фильтра: от этого зависит кнопка «Фильтры»
+    private(set) var hasTrackersForCurrentDay = false
 
     var isEmpty: Bool {
         visibleCategories.isEmpty
+    }
+
+    var emptyState: TrackersEmptyState {
+        guard isEmpty else { return .none }
+        return hasTrackersForCurrentDay ? .nothingFound : .noTrackers
     }
 
     private let coreDataStack: CoreDataStack
@@ -68,6 +86,14 @@ final class TrackersViewModel {
         filterTrackers()
     }
 
+    func makeFiltersViewModel() -> FiltersViewModel {
+        let viewModel = FiltersViewModel(selectedFilter: selectedFilter)
+        viewModel.onFilterSelected = { [weak self] filter in
+            self?.didSelectFilter(filter)
+        }
+        return viewModel
+    }
+
     func didTapDone(at indexPath: IndexPath) {
         guard !isFutureDate(currentDate) else { return }
         let tracker = visibleCategories[indexPath.section].trackers[indexPath.item]
@@ -115,21 +141,44 @@ final class TrackersViewModel {
         filterTrackers()
     }
 
+    private func didSelectFilter(_ filter: TrackerFilter) {
+        selectedFilter = filter
+        // «Трекеры на сегодня» переключает календарь на сегодня и показывает все трекеры дня
+        if filter == .today {
+            currentDate = Date()
+            onDateChanged?(currentDate)
+        }
+        filterTrackers()
+    }
+
     private func filterTrackers() {
         let weekdayNumber = Calendar.current.component(.weekday, from: currentDate)
         guard let weekday = Weekday(rawValue: weekdayNumber) else { return }
         let query = searchText.trimmingCharacters(in: .whitespaces).lowercased()
 
+        hasTrackersForCurrentDay = categories.contains { category in
+            category.trackers.contains { $0.schedule.contains(weekday) }
+        }
+
         visibleCategories = categories.compactMap { category in
             let trackers = category.trackers.filter { tracker in
                 let matchesDate = tracker.schedule.contains(weekday)
                 let matchesSearch = query.isEmpty || tracker.name.lowercased().contains(query)
-                return matchesDate && matchesSearch
+                return matchesDate && matchesSearch && matchesFilter(tracker)
             }
             return trackers.isEmpty ? nil : TrackerCategory(title: category.title, trackers: trackers)
         }
 
         onTrackersChanged?()
+    }
+
+    private func matchesFilter(_ tracker: Tracker) -> Bool {
+        let isCompleted = completedTrackers.contains(makeRecord(for: tracker.id))
+        switch selectedFilter {
+        case .all, .today: return true
+        case .completed: return isCompleted
+        case .uncompleted: return !isCompleted
+        }
     }
 
     private func addTracker(_ tracker: Tracker, toCategory title: String) {
