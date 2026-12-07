@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		03AF1280AAAA000000000003 /* Strings+Generated.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03AF1280AAAA000000000002 /* Strings+Generated.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		03C838C0307A4B5F0067C600 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -24,6 +28,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		03AF1280AAAA000000000002 /* Strings+Generated.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Strings+Generated.swift"; sourceTree = "<group>"; };
 		03C838A6307A4B5C0067C600 /* Tracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Tracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		03C838BF307A4B5F0067C600 /* TrackerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TrackerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		03C838C9307A4B5F0067C600 /* TrackerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TrackerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -85,12 +90,21 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		03AF1280AAAA000000000004 /* Generated */ = {
+			isa = PBXGroup;
+			children = (
+				03AF1280AAAA000000000002 /* Strings+Generated.swift */,
+			);
+			path = Generated;
+			sourceTree = "<group>";
+		};
 		03C8389D307A4B5C0067C600 = {
 			isa = PBXGroup;
 			children = (
 				03C838A8307A4B5C0067C600 /* Tracker */,
 				03C838C2307A4B5F0067C600 /* TrackerTests */,
 				03C838CC307A4B5F0067C600 /* TrackerUITests */,
+				03AF1280AAAA000000000004 /* Generated */,
 				03C838A7307A4B5C0067C600 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -112,6 +126,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 03C838D2307A4B5F0067C600 /* Build configuration list for PBXNativeTarget "Tracker" */;
 			buildPhases = (
+				03AF1280AAAA000000000001 /* SwiftGen */,
 				03C838A2307A4B5C0067C600 /* Sources */,
 				03C838A3307A4B5C0067C600 /* Frameworks */,
 				03C838A4307A4B5C0067C600 /* Resources */,
@@ -248,11 +263,38 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		03AF1280AAAA000000000001 /* SwiftGen */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/swiftgen.yml",
+				"$(SRCROOT)/swiftgen-templates/strings.stencil",
+				"$(SRCROOT)/Tracker/resources/ru.lproj/Localizable.strings",
+				"$(SRCROOT)/Tracker/resources/ru.lproj/Localizable.stringsdict",
+			);
+			name = SwiftGen;
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(SRCROOT)/Generated/Strings+Generated.swift",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$SRCROOT/scripts/swiftgen.sh\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		03C838A2307A4B5C0067C600 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				03AF1280AAAA000000000003 /* Strings+Generated.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -294,6 +336,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = Q736A385ZK;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Tracker/resources/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -330,6 +373,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = Q736A385ZK;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Tracker/resources/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;

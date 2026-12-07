@@ -27,7 +27,7 @@ final class EmptyStateView: UIView {
         return label
     }()
 
-    init(text: String = NSLocalizedString("trackers.emptyState", comment: "")) {
+    init(text: String = L10n.Trackers.emptyState) {
         super.init(frame: .zero)
         titleLabel.text = text
         setupLayout()

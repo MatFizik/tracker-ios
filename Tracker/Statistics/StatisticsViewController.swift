@@ -12,6 +12,6 @@ final class StatisticsViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .white
-        navigationItem.title = NSLocalizedString("statistics.title", comment: "")
+        navigationItem.title = L10n.Statistics.title
     }
 }

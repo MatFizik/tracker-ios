@@ -1,0 +1,9 @@
+# Конфигурация SwiftGen: генерирует типобезопасный доступ к строкам локализации.
+# Файл Strings+Generated.swift создаётся при каждой сборке и не хранится в git.
+strings:
+  inputs:
+    - Tracker/resources/ru.lproj/Localizable.strings
+    - Tracker/resources/ru.lproj/Localizable.stringsdict
+  outputs:
+    templatePath: swiftgen-templates/strings.stencil
+    output: Generated/Strings+Generated.swift

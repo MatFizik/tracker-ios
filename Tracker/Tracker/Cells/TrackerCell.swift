@@ -129,7 +129,6 @@ final class TrackerCell: UICollectionViewCell {
     }
 
     private func daysText(_ count: Int) -> String {
-        let format = NSLocalizedString("trackerCell.daysCount", comment: "")
-        return String.localizedStringWithFormat(format, count)
+        L10n.TrackerCell.daysCount(count)
     }
 }

@@ -5,30 +5,28 @@
 //  Created by Adilkhan on 07/11/26.
 //
 
-import Foundation
-
 extension Weekday {
     var fullName: String {
         switch self {
-        case .monday: NSLocalizedString("weekday.monday", comment: "")
-        case .tuesday: NSLocalizedString("weekday.tuesday", comment: "")
-        case .wednesday: NSLocalizedString("weekday.wednesday", comment: "")
-        case .thursday: NSLocalizedString("weekday.thursday", comment: "")
-        case .friday: NSLocalizedString("weekday.friday", comment: "")
-        case .saturday: NSLocalizedString("weekday.saturday", comment: "")
-        case .sunday: NSLocalizedString("weekday.sunday", comment: "")
+        case .monday: L10n.Weekday.monday
+        case .tuesday: L10n.Weekday.tuesday
+        case .wednesday: L10n.Weekday.wednesday
+        case .thursday: L10n.Weekday.thursday
+        case .friday: L10n.Weekday.friday
+        case .saturday: L10n.Weekday.saturday
+        case .sunday: L10n.Weekday.sunday
         }
     }
 
     var shortName: String {
         switch self {
-        case .monday: NSLocalizedString("weekday.monday.short", comment: "")
-        case .tuesday: NSLocalizedString("weekday.tuesday.short", comment: "")
-        case .wednesday: NSLocalizedString("weekday.wednesday.short", comment: "")
-        case .thursday: NSLocalizedString("weekday.thursday.short", comment: "")
-        case .friday: NSLocalizedString("weekday.friday.short", comment: "")
-        case .saturday: NSLocalizedString("weekday.saturday.short", comment: "")
-        case .sunday: NSLocalizedString("weekday.sunday.short", comment: "")
+        case .monday: L10n.Weekday.Monday.short
+        case .tuesday: L10n.Weekday.Tuesday.short
+        case .wednesday: L10n.Weekday.Wednesday.short
+        case .thursday: L10n.Weekday.Thursday.short
+        case .friday: L10n.Weekday.Friday.short
+        case .saturday: L10n.Weekday.Saturday.short
+        case .sunday: L10n.Weekday.Sunday.short
         }
     }
 }
@@ -36,7 +34,7 @@ extension Weekday {
 extension Set where Element == Weekday {
     var scheduleText: String {
         if count == Weekday.allCases.count {
-            return NSLocalizedString("schedule.everyDay", comment: "")
+            return L10n.Schedule.everyDay
         }
         return Weekday.allCases
             .filter { contains($0) }

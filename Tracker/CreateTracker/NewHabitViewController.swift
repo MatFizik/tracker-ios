@@ -15,8 +15,8 @@ final class NewHabitViewController: UIViewController {
 
         var title: String {
             switch self {
-            case .category: NSLocalizedString("newHabit.category", comment: "")
-            case .schedule: NSLocalizedString("newHabit.schedule", comment: "")
+            case .category: L10n.NewHabit.category
+            case .schedule: L10n.NewHabit.schedule
             }
         }
     }
@@ -36,7 +36,7 @@ final class NewHabitViewController: UIViewController {
 
     private let titleLabel: UILabel = {
         let label = UILabel()
-        label.text = NSLocalizedString("newHabit.title", comment: "")
+        label.text = L10n.NewHabit.title
         label.font = .systemFont(ofSize: 16, weight: .medium)
         label.textColor = .blackDay
         label.textAlignment = .center
@@ -60,7 +60,7 @@ final class NewHabitViewController: UIViewController {
 
     private let nameField: UITextField = {
         let field = UITextField()
-        field.placeholder = NSLocalizedString("newHabit.namePlaceholder", comment: "")
+        field.placeholder = L10n.NewHabit.namePlaceholder
         field.font = .systemFont(ofSize: 17)
         field.textColor = .blackDay
         field.backgroundColor = .backgroundDay
@@ -88,8 +88,8 @@ final class NewHabitViewController: UIViewController {
         return tableView
     }()
 
-    private let emojiTitleLabel = NewHabitViewController.makeSectionTitle(NSLocalizedString("newHabit.emoji", comment: ""))
-    private let colorTitleLabel = NewHabitViewController.makeSectionTitle(NSLocalizedString("newHabit.color", comment: ""))
+    private let emojiTitleLabel = NewHabitViewController.makeSectionTitle(L10n.NewHabit.emoji)
+    private let colorTitleLabel = NewHabitViewController.makeSectionTitle(L10n.NewHabit.color)
 
     private lazy var emojiCollectionView: UICollectionView = {
         let collectionView = makeCollectionView()
@@ -103,8 +103,8 @@ final class NewHabitViewController: UIViewController {
         return collectionView
     }()
 
-    private let cancelButton = ActionButton(title: NSLocalizedString("common.cancel", comment: ""), style: .cancel)
-    private let createButton = ActionButton(title: NSLocalizedString("common.create", comment: ""), style: .primary)
+    private let cancelButton = ActionButton(title: L10n.Common.cancel, style: .cancel)
+    private let createButton = ActionButton(title: L10n.Common.create, style: .primary)
 
     private lazy var buttonsStack: UIStackView = {
         let stack = UIStackView(arrangedSubviews: [cancelButton, createButton])
