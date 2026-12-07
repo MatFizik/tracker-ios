@@ -23,10 +23,12 @@ final class TrackersViewModel {
 
     private var categories: [TrackerCategory] = []
     private var completedTrackers: Set<TrackerRecord> = []
-    private var currentDate = Date()
+    private(set) var currentDate: Date
     private var searchText = ""
 
-    init(coreDataStack: CoreDataStack) {
+    /// - Parameter currentDate: выбранная дата. По умолчанию сегодня; в тестах передаётся фиксированная.
+    init(coreDataStack: CoreDataStack, currentDate: Date = Date()) {
+        self.currentDate = currentDate
         let categoryStore = TrackerCategoryStore(coreDataStack: coreDataStack)
         self.coreDataStack = coreDataStack
         self.categoryStore = categoryStore

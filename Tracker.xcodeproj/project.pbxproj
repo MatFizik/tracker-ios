@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		03AF1280AAAA000000000003 /* Strings+Generated.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03AF1280AAAA000000000002 /* Strings+Generated.swift */; };
+		03AF1290BBBB000000000003 /* SnapshotTesting in Frameworks */ = {isa = PBXBuildFile; productRef = 03AF1290BBBB000000000002 /* SnapshotTesting */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -77,6 +78,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				03AF1290BBBB000000000003 /* SnapshotTesting in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -163,6 +165,7 @@
 			);
 			name = TrackerTests;
 			packageProductDependencies = (
+				03AF1290BBBB000000000002 /* SnapshotTesting */,
 			);
 			productName = TrackerTests;
 			productReference = 03C838BF307A4B5F0067C600 /* TrackerTests.xctest */;
@@ -226,6 +229,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				03AF127330AF68D900606F68 /* XCRemoteSwiftPackageReference "SwiftGen" */,
+				03AF1290BBBB000000000001 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 03C838A7307A4B5C0067C600 /* Products */;
@@ -657,7 +661,23 @@
 				minimumVersion = 6.6.3;
 			};
 		};
+		03AF1290BBBB000000000001 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pointfreeco/swift-snapshot-testing";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.19.7;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		03AF1290BBBB000000000002 /* SnapshotTesting */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 03AF1290BBBB000000000001 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */;
+			productName = SnapshotTesting;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 03C8389E307A4B5C0067C600 /* Project object */;
 }
