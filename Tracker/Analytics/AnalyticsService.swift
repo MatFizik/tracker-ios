@@ -39,6 +39,10 @@ final class AnalyticsService {
             logger.warning("AppMetrica не активирована: не задан API-ключ")
             return
         }
+        #if DEBUG
+        // В отладке SDK пишет в консоль, что событие принято и отправлено на сервер
+        configuration.areLogsEnabled = true
+        #endif
         AppMetrica.activate(with: configuration)
         isActivated = true
     }
