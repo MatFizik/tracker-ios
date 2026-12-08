@@ -75,7 +75,31 @@ final class TrackerStore: NSObject {
         try saveContext()
     }
 
+    func updateTracker(_ tracker: Tracker, categoryTitle: String) throws {
+        guard let trackerCoreData = try trackerCoreData(withId: tracker.id) else { return }
+        trackerCoreData.name = tracker.name
+        trackerCoreData.emoji = tracker.emoji
+        trackerCoreData.colorHex = tracker.color.hexString
+        trackerCoreData.schedule = tracker.schedule.storageString
+        trackerCoreData.category = try categoryStore.categoryCoreData(withTitle: categoryTitle)
+        try saveContext()
+    }
+
+    // Отметки трекера удаляются вместе с ним: у связи records правило удаления Cascade
+    func deleteTracker(withId id: UUID) throws {
+        guard let trackerCoreData = try trackerCoreData(withId: id) else { return }
+        context.delete(trackerCoreData)
+        try saveContext()
+    }
+
     // MARK: - Private Methods
+
+    private func trackerCoreData(withId id: UUID) throws -> TrackerCD? {
+        let request: NSFetchRequest<TrackerCD> = TrackerCD.fetchRequest()
+        request.predicate = NSPredicate(format: "id == %@", id as CVarArg)
+        request.fetchLimit = 1
+        return try context.fetch(request).first
+    }
 
     private func saveContext() throws {
         do {
@@ -95,7 +119,7 @@ extension TrackerStore: NSFetchedResultsControllerDelegate {
     }
 }
 
-// MARK: - Перевод TrackerCD → Tracker
+// MARK: - Перевод TrackerCD в Tracker
 
 extension TrackerCD {
     func toTracker() -> Tracker? {

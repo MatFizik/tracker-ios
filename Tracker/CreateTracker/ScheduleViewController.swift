@@ -12,7 +12,7 @@ final class ScheduleViewController: UIViewController {
 
     private let titleLabel: UILabel = {
         let label = UILabel()
-        label.text = "Расписание"
+        label.text = L10n.Schedule.title
         label.font = .systemFont(ofSize: 16, weight: .medium)
         label.textColor = .blackDay
         label.textAlignment = .center
@@ -35,7 +35,7 @@ final class ScheduleViewController: UIViewController {
         return tableView
     }()
 
-    private let doneButton = ActionButton(title: "Готово", style: .primary)
+    private let doneButton = ActionButton(title: L10n.Common.done, style: .primary)
 
     init(viewModel: ScheduleViewModel) {
         self.viewModel = viewModel
@@ -49,7 +49,7 @@ final class ScheduleViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .white
+        view.backgroundColor = .whiteDay
         doneButton.addTarget(self, action: #selector(didTapDone), for: .touchUpInside)
         setupLayout()
     }

@@ -16,18 +16,25 @@ final class TrackerCell: UICollectionViewCell {
 
     weak var delegate: TrackerCellDelegate?
 
+    // Превью для контекстного меню: подсвечиваем только цветную карточку, без счётчика и кнопки
+    var contextMenuPreview: UITargetedPreview {
+        let parameters = UIPreviewParameters()
+        parameters.visiblePath = UIBezierPath(roundedRect: cardView.bounds, cornerRadius: cardView.layer.cornerRadius)
+        return UITargetedPreview(view: cardView, parameters: parameters)
+    }
+
     private let cardView: UIView = {
         let view = UIView()
         view.layer.cornerRadius = 16
         view.layer.borderWidth = 1
-        view.layer.borderColor = UIColor(red: 174 / 255, green: 175 / 255, blue: 180 / 255, alpha: 0.3).cgColor
+        view.layer.borderColor = UIColor.ypGray.withAlphaComponent(0.3).cgColor
         view.translatesAutoresizingMaskIntoConstraints = false
         return view
     }()
 
     private let emojiBackgroundView: UIView = {
         let view = UIView()
-        view.backgroundColor = UIColor.white.withAlphaComponent(0.3)
+        view.backgroundColor = UIColor.whiteDay.withAlphaComponent(0.3)
         view.layer.cornerRadius = 12
         view.translatesAutoresizingMaskIntoConstraints = false
         return view
@@ -44,7 +51,7 @@ final class TrackerCell: UICollectionViewCell {
     private let titleLabel: UILabel = {
         let label = UILabel()
         label.font = .systemFont(ofSize: 12, weight: .medium)
-        label.textColor = .white
+        label.textColor = .whiteDay
         label.numberOfLines = 2
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
@@ -53,14 +60,14 @@ final class TrackerCell: UICollectionViewCell {
     private let counterLabel: UILabel = {
         let label = UILabel()
         label.font = .systemFont(ofSize: 12, weight: .medium)
-        label.textColor = .blackDay
+        label.textColor = .ypBlack
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
 
     private let doneButton: UIButton = {
         let button = UIButton(type: .system)
-        button.tintColor = .white
+        button.tintColor = .whiteDay
         button.layer.cornerRadius = 17
         button.translatesAutoresizingMaskIntoConstraints = false
         return button
@@ -129,14 +136,6 @@ final class TrackerCell: UICollectionViewCell {
     }
 
     private func daysText(_ count: Int) -> String {
-        let mod10 = count % 10
-        let mod100 = count % 100
-        if mod10 == 1 && mod100 != 11 {
-            return "\(count) день"
-        }
-        if (2...4).contains(mod10) && !(12...14).contains(mod100) {
-            return "\(count) дня"
-        }
-        return "\(count) дней"
+        L10n.TrackerCell.daysCount(count)
     }
 }

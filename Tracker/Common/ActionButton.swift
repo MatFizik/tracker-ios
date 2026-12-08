@@ -30,10 +30,10 @@ final class ActionButton: UIButton {
 
         switch style {
         case .primary:
-            setTitleColor(.white, for: .normal)
-            setTitleColor(.white, for: .disabled)
+            setTitleColor(.whiteDay, for: .normal)
+            setTitleColor(.whiteDay, for: .disabled)
         case .cancel:
-            backgroundColor = .white
+            backgroundColor = .whiteDay
             setTitleColor(UIColor.ypRed, for: .normal)
             layer.borderWidth = 1
             layer.borderColor = UIColor.ypRed.cgColor

@@ -1,0 +1,80 @@
+/*
+  Localizable.strings
+  Tracker
+*/
+
+/* Вкладки */
+"tabBar.trackers" = "Трекеры";
+"tabBar.statistics" = "Статистика";
+
+/* Общие кнопки */
+"common.done" = "Готово";
+"common.cancel" = "Отменить";
+"common.create" = "Создать";
+"common.save" = "Сохранить";
+
+/* Онбординг */
+"onboarding.page1.text" = "Отслеживайте только то, что хотите";
+"onboarding.page2.text" = "Даже если это не литры воды и йога";
+"onboarding.finishButton" = "Вот это технологии!";
+
+/* Экран трекеров */
+"trackers.title" = "Трекеры";
+"trackers.searchPlaceholder" = "Поиск";
+"trackers.emptyState" = "Что будем отслеживать?";
+"trackers.nothingFound" = "Ничего не найдено";
+"trackers.filtersButton" = "Фильтры";
+"trackers.contextMenu.edit" = "Редактировать";
+"trackers.contextMenu.delete" = "Удалить";
+"trackers.deleteAlert.message" = "Уверены что хотите удалить трекер?";
+"trackers.deleteAlert.delete" = "Удалить";
+
+/* Фильтры */
+"filters.title" = "Фильтры";
+"filters.all" = "Все трекеры";
+"filters.today" = "Трекеры на сегодня";
+"filters.completed" = "Завершённые";
+"filters.uncompleted" = "Незавершённые";
+
+/* Статистика */
+"statistics.title" = "Статистика";
+"statistics.emptyState" = "Анализировать пока нечего";
+"statistics.completedTrackers" = "Трекеров завершено";
+
+/* Создание привычки */
+"newHabit.title" = "Новая привычка";
+"newHabit.editTitle" = "Редактирование привычки";
+"newHabit.namePlaceholder" = "Введите название трекера";
+"newHabit.category" = "Категория";
+"newHabit.schedule" = "Расписание";
+"newHabit.emoji" = "Emoji";
+"newHabit.color" = "Цвет";
+
+/* Расписание */
+"schedule.title" = "Расписание";
+"schedule.everyDay" = "Каждый день";
+
+/* Дни недели: полные названия */
+"weekday.monday" = "Понедельник";
+"weekday.tuesday" = "Вторник";
+"weekday.wednesday" = "Среда";
+"weekday.thursday" = "Четверг";
+"weekday.friday" = "Пятница";
+"weekday.saturday" = "Суббота";
+"weekday.sunday" = "Воскресенье";
+
+/* Дни недели: сокращения */
+"weekday.monday.short" = "Пн";
+"weekday.tuesday.short" = "Вт";
+"weekday.wednesday.short" = "Ср";
+"weekday.thursday.short" = "Чт";
+"weekday.friday.short" = "Пт";
+"weekday.saturday.short" = "Сб";
+"weekday.sunday.short" = "Вс";
+
+/* Категории */
+"categoryList.title" = "Категория";
+"categoryList.emptyState" = "Привычки и события можно\nобъединить по смыслу";
+"categoryList.addButton" = "Добавить категорию";
+"newCategory.title" = "Новая категория";
+"newCategory.namePlaceholder" = "Введите название категории";

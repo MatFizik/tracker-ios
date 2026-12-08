@@ -1,0 +1,80 @@
+/*
+  Localizable.strings
+  Tracker
+*/
+
+/* Tabs */
+"tabBar.trackers" = "Trackers";
+"tabBar.statistics" = "Statistics";
+
+/* Common buttons */
+"common.done" = "Done";
+"common.cancel" = "Cancel";
+"common.create" = "Create";
+"common.save" = "Save";
+
+/* Onboarding */
+"onboarding.page1.text" = "Track only what you want";
+"onboarding.page2.text" = "Even if it's not liters of water or yoga";
+"onboarding.finishButton" = "Now that's technology!";
+
+/* Trackers screen */
+"trackers.title" = "Trackers";
+"trackers.searchPlaceholder" = "Search";
+"trackers.emptyState" = "What will we track?";
+"trackers.nothingFound" = "Nothing found";
+"trackers.filtersButton" = "Filters";
+"trackers.contextMenu.edit" = "Edit";
+"trackers.contextMenu.delete" = "Delete";
+"trackers.deleteAlert.message" = "Are you sure you want to delete the tracker?";
+"trackers.deleteAlert.delete" = "Delete";
+
+/* Filters */
+"filters.title" = "Filters";
+"filters.all" = "All trackers";
+"filters.today" = "Trackers for today";
+"filters.completed" = "Completed";
+"filters.uncompleted" = "Not completed";
+
+/* Statistics */
+"statistics.title" = "Statistics";
+"statistics.emptyState" = "Nothing to analyze yet";
+"statistics.completedTrackers" = "Trackers completed";
+
+/* New habit */
+"newHabit.title" = "New habit";
+"newHabit.editTitle" = "Edit habit";
+"newHabit.namePlaceholder" = "Enter tracker name";
+"newHabit.category" = "Category";
+"newHabit.schedule" = "Schedule";
+"newHabit.emoji" = "Emoji";
+"newHabit.color" = "Color";
+
+/* Schedule */
+"schedule.title" = "Schedule";
+"schedule.everyDay" = "Every day";
+
+/* Weekdays: full names */
+"weekday.monday" = "Monday";
+"weekday.tuesday" = "Tuesday";
+"weekday.wednesday" = "Wednesday";
+"weekday.thursday" = "Thursday";
+"weekday.friday" = "Friday";
+"weekday.saturday" = "Saturday";
+"weekday.sunday" = "Sunday";
+
+/* Weekdays: short names */
+"weekday.monday.short" = "Mon";
+"weekday.tuesday.short" = "Tue";
+"weekday.wednesday.short" = "Wed";
+"weekday.thursday.short" = "Thu";
+"weekday.friday.short" = "Fri";
+"weekday.saturday.short" = "Sat";
+"weekday.sunday.short" = "Sun";
+
+/* Categories */
+"categoryList.title" = "Category";
+"categoryList.emptyState" = "Habits and events can be\ngrouped by meaning";
+"categoryList.addButton" = "Add category";
+"newCategory.title" = "New category";
+"newCategory.namePlaceholder" = "Enter category name";

@@ -26,17 +26,21 @@ final class TabBarController: UITabBarController {
         viewControllers = [
             makeTab(
                 controller: TrackersViewController(viewModel: TrackersViewModel(coreDataStack: coreDataStack)),
-                title: "Трекеры",
+                title: L10n.TabBar.trackers,
                 imageName: "circle_icon"
             ),
-            makeTab(controller: StatisticsViewController(), title: "Статистика", imageName: "rabbit_icon")
+            makeTab(
+                controller: StatisticsViewController(viewModel: StatisticsViewModel(coreDataStack: coreDataStack)),
+                title: L10n.TabBar.statistics,
+                imageName: "rabbit_icon"
+            )
         ]
     }
 
     private func setupAppearance() {
         let appearance = UITabBarAppearance()
         appearance.configureWithOpaqueBackground()
-        appearance.backgroundColor = .white
+        appearance.backgroundColor = .ypWhite
         tabBar.standardAppearance = appearance
         tabBar.scrollEdgeAppearance = appearance
         tabBar.tintColor = UIColor.ypBlue

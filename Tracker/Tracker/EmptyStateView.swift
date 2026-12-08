@@ -11,7 +11,6 @@ final class EmptyStateView: UIView {
 
     private let imageView: UIImageView = {
         let imageView = UIImageView()
-        imageView.image = UIImage.emoji("💫", fontSize: 70).grayscaled()
         imageView.contentMode = .scaleAspectFit
         imageView.translatesAutoresizingMaskIntoConstraints = false
         return imageView
@@ -20,17 +19,30 @@ final class EmptyStateView: UIView {
     private let titleLabel: UILabel = {
         let label = UILabel()
         label.font = .systemFont(ofSize: 12, weight: .medium)
-        label.textColor = .blackDay
+        label.textColor = .ypBlack
         label.textAlignment = .center
         label.numberOfLines = 0
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
 
-    init(text: String = "Что будем отслеживать?") {
+    init(text: String = L10n.Trackers.emptyState, image: UIImage = EmptyStateView.defaultImage) {
         super.init(frame: .zero)
-        titleLabel.text = text
+        configure(text: text, image: image)
         setupLayout()
+    }
+
+    static var defaultImage: UIImage {
+        UIImage.emoji("💫", fontSize: 70).grayscaled()
+    }
+
+    static var nothingFoundImage: UIImage {
+        UIImage.emoji("🧐", fontSize: 70)
+    }
+
+    func configure(text: String, image: UIImage) {
+        titleLabel.text = text
+        imageView.image = image
     }
 
     @available(*, unavailable)
