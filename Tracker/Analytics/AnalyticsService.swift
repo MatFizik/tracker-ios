@@ -1,7 +1,6 @@
 import AppMetricaCore
 import os
 
-// Тип события: экран открыт, закрыт или нажата кнопка
 enum AnalyticsEvent: String {
     case open
     case close
@@ -23,7 +22,6 @@ enum AnalyticsItem: String {
 
 final class AnalyticsService {
 
-    // Ключ из личного кабинета AppMetrica (Настройки приложения → API key)
     private static let apiKey = "fb203fe8-f905-422e-ba53-7fb7b828922c"
 
     private static var isActivated = false
@@ -34,13 +32,11 @@ final class AnalyticsService {
     )
 
     static func activate() {
-        // Пока ключ не задан, конфигурация не создастся: события будут только в логе
         guard let configuration = AppMetricaConfiguration(apiKey: apiKey) else {
             logger.warning("AppMetrica не активирована: не задан API-ключ")
             return
         }
         #if DEBUG
-        // В отладке SDK пишет в консоль, что событие принято и отправлено на сервер
         configuration.areLogsEnabled = true
         #endif
         AppMetrica.activate(with: configuration)
@@ -53,7 +49,6 @@ final class AnalyticsService {
             parameters["item"] = item.rawValue
         }
 
-        // Дублируем событие в лог, чтобы его было видно в консоли Xcode
         let description = ["event", "screen", "item"]
             .compactMap { key in parameters[key].map { "\(key)=\($0)" } }
             .joined(separator: " ")

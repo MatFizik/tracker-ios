@@ -139,7 +139,7 @@ final class NewHabitViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .white
+        view.backgroundColor = .whiteDay
         nameField.text = viewModel.name
         setupActions()
         setupLayout()

@@ -119,7 +119,7 @@ extension TrackerStore: NSFetchedResultsControllerDelegate {
     }
 }
 
-// MARK: - Перевод TrackerCD → Tracker
+// MARK: - Перевод TrackerCD в Tracker
 
 extension TrackerCD {
     func toTracker() -> Tracker? {

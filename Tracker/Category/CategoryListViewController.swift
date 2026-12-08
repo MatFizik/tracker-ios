@@ -51,7 +51,7 @@ final class CategoryListViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .white
+        view.backgroundColor = .whiteDay
         addButton.addTarget(self, action: #selector(didTapAdd), for: .touchUpInside)
         setupLayout()
         bind()

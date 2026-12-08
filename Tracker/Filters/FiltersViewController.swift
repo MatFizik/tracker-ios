@@ -9,12 +9,20 @@ import UIKit
 
 final class FiltersViewController: UIViewController {
 
+    private enum Layout {
+        static let titleFontSize: CGFloat = 16
+        static let titleTopInset: CGFloat = 27
+        static let tableTopSpacing: CGFloat = 38
+        static let horizontalInset: CGFloat = 16
+        static let rowHeight: CGFloat = 75
+    }
+
     private let viewModel: FiltersViewModel
 
     private let titleLabel: UILabel = {
         let label = UILabel()
         label.text = L10n.Filters.title
-        label.font = .systemFont(ofSize: 16, weight: .medium)
+        label.font = .systemFont(ofSize: Layout.titleFontSize, weight: .medium)
         label.textColor = .blackDay
         label.textAlignment = .center
         label.translatesAutoresizingMaskIntoConstraints = false
@@ -27,7 +35,7 @@ final class FiltersViewController: UIViewController {
         tableView.register(CategoryCell.self, forCellReuseIdentifier: CategoryCell.reuseIdentifier)
         tableView.dataSource = self
         tableView.delegate = self
-        tableView.rowHeight = 75
+        tableView.rowHeight = Layout.rowHeight
         tableView.isScrollEnabled = false
         tableView.backgroundColor = .clear
         tableView.separatorColor = UIColor.ypGray
@@ -49,7 +57,7 @@ final class FiltersViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .white
+        view.backgroundColor = .whiteDay
         setupLayout()
     }
 
@@ -57,13 +65,13 @@ final class FiltersViewController: UIViewController {
         view.addSubviews([titleLabel, tableView])
 
         NSLayoutConstraint.activate([
-            titleLabel.topAnchor.constraint(equalTo: view.topAnchor, constant: 27),
+            titleLabel.topAnchor.constraint(equalTo: view.topAnchor, constant: Layout.titleTopInset),
             titleLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor),
 
-            tableView.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: 38),
-            tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
-            tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
-            tableView.heightAnchor.constraint(equalToConstant: 75 * CGFloat(viewModel.filters.count))
+            tableView.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: Layout.tableTopSpacing),
+            tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: Layout.horizontalInset),
+            tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -Layout.horizontalInset),
+            tableView.heightAnchor.constraint(equalToConstant: Layout.rowHeight * CGFloat(viewModel.filters.count))
         ])
     }
 }

@@ -35,7 +35,7 @@ final class OnboardingPageViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .white
+        view.backgroundColor = .whiteDay
         view.addSubviews([backgroundImageView, titleLabel])
 
         NSLayoutConstraint.activate([

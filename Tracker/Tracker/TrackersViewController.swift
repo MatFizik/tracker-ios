@@ -53,7 +53,7 @@ final class TrackersViewController: UIViewController {
     private let filtersButton: UIButton = {
         let button = UIButton(type: .system)
         button.setTitle(L10n.Trackers.filtersButton, for: .normal)
-        button.setTitleColor(.white, for: .normal)
+        button.setTitleColor(.whiteDay, for: .normal)
         button.titleLabel?.font = .systemFont(ofSize: 17)
         button.backgroundColor = .ypBlue
         button.layer.cornerRadius = 16
